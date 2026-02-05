@@ -168,13 +168,27 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.body.appendChild(ldLayer);
 
-  // Force all videos to stay muted (no audio allowed)
+  // Force all videos to stay muted (no audio allowed) and hide native volume UI
   document.querySelectorAll("video").forEach((vid) => {
+    vid.controls = false;
     vid.muted = true;
     vid.volume = 0;
+    vid.defaultMuted = true;
+    vid.setAttribute("muted", "");
     vid.addEventListener("volumechange", () => {
       vid.muted = true;
       vid.volume = 0;
+    });
+    vid.addEventListener("playing", () => {
+      vid.muted = true;
+      vid.volume = 0;
+    });
+    vid.addEventListener("click", () => {
+      if (vid.paused) {
+        vid.play();
+      } else {
+        vid.pause();
+      }
     });
   });
 
