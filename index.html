@@ -7,101 +7,477 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="container">
-    <div class="hero">
-      <div class="card left-card">
-        <span class="badge">Two years. A million moments.</span>
-        <h1 class="title">Puneet, will you be my forever?</h1>
-        <p class="subtitle">
-          Hum ladte hain, phir haste hain. Kabhi daily diary ban jaate hain, kabhi best friends,
-          aur kabhi full foodie mode — chole kulche, chole bhature, aur uski mummy ke haath ka khana.
-          Long distance me bhi, 2 years ke baad bhi, I still choose you — every single time.
-        </p>
-        <p class="memory">
-          <strong>Short cute note:</strong> Puneet, tum mere favorite person ho — har mood, har fight, har fun me.
-          Bas yahi kehna hai: I love you, and I choose you.
-        </p>
-        <div class="button-row center">
-          <a class="btn" href="rose.html">Yes, always</a>
-          <div class="no-zone">
-            <button class="btn secondary no-btn">No</button>
+  <!-- Main Page -->
+  <section id="main" class="page-section active">
+    <div class="container">
+      <div class="hero">
+        <div class="card left-card">
+          <span class="badge">Two years. A million moments.</span>
+          <h1 class="title">Puneet, will you be my forever?</h1>
+          <p class="subtitle">
+            Hum ladte hain, phir haste hain. Kabhi daily diary ban jaate hain, kabhi best friends,
+            aur kabhi full foodie mode — chole kulche, chole bhature, aur uski mummy ke haath ka khana.
+            Long distance me bhi, 2 years ke baad bhi, I still choose you — every single time.
+          </p>
+          <p class="memory">
+            <strong>Short cute note:</strong> Puneet, tum mere favorite person ho — har mood, har fight, har fun me.
+            Bas yahi kehna hai: I love you, and I choose you.
+          </p>
+          <div class="button-row center">
+            <a class="btn" href="#rose" data-journey="start">Yes, always</a>
+            <div class="no-zone">
+              <button class="btn secondary no-btn">No</button>
+            </div>
+          </div>
+          <p class="note nope-msg">(The "No" button thoda shy hai.)</p>
+          <p class="memory">
+            Puneet, yeh cute sa proposal sirf ek question nahi — yeh humari story ka next chapter hai.
+            Say yes and let’s ride the emotions together, real wala forever.
+          </p>
+          <div class="popup-stack">
+            <div class="popup-note one">Puneet ❤️</div>
+            <div class="popup-note two">Long‑distance, short‑temper, forever love</div>
+            <div class="popup-note three">Day 1 starts now ✨</div>
+          </div>
+          <div class="media-controls">
+            <button class="btn secondary" id="playPauseBtn">Play Song</button>
+            <span class="pill" id="songLabel">Add a Hindi romantic song file</span>
+          </div>
+          <audio id="bgAudio" src="assets/your-hindi-song.mp3" preload="auto" loop></audio>
+          <div class="media-row">
+            <span class="media-emoji one">💗</span>
+            <span class="media-emoji two">✨</span>
+            <span class="media-emoji three">🐰</span>
+            <span class="media-emoji four">🌸</span>
+            <div class="polaroid">
+              <img class="photo-img" src="assets/images/main.png" alt="Main page photo" />
+            </div>
+            <div class="polaroid">
+              <video class="video-frame" muted loop playsinline src="assets/videos/main.mp4"></video>
+            </div>
           </div>
         </div>
-        <p class="note nope-msg">(The "No" button thoda shy hai.)</p>
-        <p class="memory">
-          Puneet, yeh cute sa proposal sirf ek question nahi — yeh humari story ka next chapter hai.
-          Say yes and let’s ride the emotions together, real wala forever.
-        </p>
-        <div class="popup-stack">
-          <div class="popup-note one">Puneet ❤️</div>
-          <div class="popup-note two">Long‑distance, short‑temper, forever love</div>
-          <div class="popup-note three">Day 1 starts now ✨</div>
-        </div>
-        <div class="media-controls">
-          <button class="btn secondary" id="playPauseBtn">Play Song</button>
-          <span class="pill" id="songLabel">Add a Hindi romantic song file</span>
-        </div>
-        <audio id="bgAudio" src="assets/your-hindi-song.mp3"></audio>
-        <div class="media-row">
-          <span class="media-emoji one">💗</span>
-          <span class="media-emoji two">✨</span>
-          <span class="media-emoji three">🐰</span>
-          <span class="media-emoji four">🌸</span>
-          <div class="polaroid">
-            <img class="photo-img" src="assets/images/main.png" alt="Main page photo" />
+
+        <div class="card">
+          <h2 class="quote">"The ride starts the moment you say yes."</h2>
+          <div class="heartfield">
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
+            <div class="heart"></div>
           </div>
-          <div class="polaroid">
-            <video class="video-frame" muted loop playsinline src="assets/videos/main.mp4"></video>
+          <div class="emotion">Rollercoaster of love — Day 1 to Day 7</div>
+          <div class="image-row">
+            <img class="art" src="assets/rollercoaster.svg" alt="Love rollercoaster illustration" />
+            <img class="art" src="assets/couple.svg" alt="Couple illustration" />
+            <img class="art" src="assets/heart.svg" alt="Heart illustration" />
+          </div>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="dot"></span>
+              <div>
+                <strong>7-day Valentine journey</strong>
+                <div class="moment">Ek week of tiny surprises, big feelings, aur ek forever promise.</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="dot"></span>
+              <div>
+                <strong>For Puneet</strong>
+                <div class="moment">You are my calm, my chaos, my comfort, my home.</div>
+              </div>
+            </div>
+          </div>
+          <div class="side-highlight">
+            <div class="chip">2 years • still choosing you</div>
+            <div class="mini-card">
+              “Aaj ke baad, har din tumhara.” — a tiny promise from me to you.
+            </div>
+            <div class="mini-card">
+              Mood of the week: long‑distance pyaar, late‑night calls, aur countdown to our next meet.
+            </div>
           </div>
         </div>
       </div>
 
+      <div class="footer">Start the journey by saying yes.</div>
+    </div>
+  </section>
+
+  <!-- Rose Day -->
+  <section id="rose" class="page-section">
+    <div class="container">
       <div class="card">
-        <h2 class="quote">"The ride starts the moment you say yes."</h2>
-        <div class="heartfield">
-          <div class="heart"></div>
-          <div class="heart"></div>
-          <div class="heart"></div>
-          <div class="heart"></div>
-          <div class="heart"></div>
-          <div class="heart"></div>
-        </div>
-        <div class="emotion">Rollercoaster of love — Day 1 to Day 7</div>
+        <span class="badge">Day 1 • Rose Day • February 7, 2026</span>
+        <h1 class="title">A rose for the boy who became my forever</h1>
+        <p class="subtitle">
+          College ke first year me jab tumne pehli baar baat ki thi, main soch rahi thi
+          “yeh kaisa ladka hai, itna nashe me rehta hai.” Next day tumne aake sorry bola —
+          “nashe me kuch galat to nahi bola?” Tab hi laga: itne bure nahi ho.
+          Aaj ka rose uss moment ka thank‑you hai — for being real, for coming back right.
+        </p>
         <div class="image-row">
-          <img class="art" src="assets/rollercoaster.svg" alt="Love rollercoaster illustration" />
-          <img class="art" src="assets/couple.svg" alt="Couple illustration" />
-          <img class="art" src="assets/heart.svg" alt="Heart illustration" />
+          <img class="art" src="assets/heart.svg" alt="Rose day heart illustration" />
+          <img class="art" src="assets/letter.svg" alt="Love letter illustration" />
+        </div>
+        <div class="media-row">
+          <span class="media-emoji one">🌹</span>
+          <span class="media-emoji two">✨</span>
+          <span class="media-emoji three">💌</span>
+          <span class="media-emoji four">💗</span>
+          <div class="polaroid">
+            <img class="photo-img" src="assets/images/rose.png" alt="Rose day photo" />
+          </div>
+          <div class="polaroid">
+            <video class="video-frame" muted loop playsinline src="assets/videos/rose.mp4"></video>
+          </div>
         </div>
         <div class="timeline">
           <div class="timeline-item">
             <span class="dot"></span>
-            <div>
-              <strong>7-day Valentine journey</strong>
-              <div class="moment">Ek week of tiny surprises, big feelings, aur ek forever promise.</div>
-            </div>
+            <div class="moment">Tumhara sorry — mera first soft spot.</div>
           </div>
           <div class="timeline-item">
             <span class="dot"></span>
-            <div>
-              <strong>For Puneet</strong>
-              <div class="moment">You are my calm, my chaos, my comfort, my home.</div>
-            </div>
+            <div class="moment">Yahi se humari story start hui.</div>
           </div>
         </div>
-        <div class="side-highlight">
-          <div class="chip">2 years • still choosing you</div>
-          <div class="mini-card">
-            “Aaj ke baad, har din tumhara.” — a tiny promise from me to you.
-          </div>
-          <div class="mini-card">
-            Mood of the week: long‑distance pyaar, late‑night calls, aur countdown to our next meet.
-          </div>
+        <div class="nav">
+          <a href="#main">Back to Question</a>
+          <a href="#propose">Next: Propose Day</a>
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="footer">Start the journey by saying yes.</div>
-  </div>
+  <!-- Propose Day -->
+  <section id="propose" class="page-section">
+    <div class="container">
+      <div class="card">
+        <span class="badge">Day 2 • Propose Day • February 8, 2026</span>
+        <h1 class="title">If I had to choose again, it’s still you</h1>
+        <p class="subtitle">
+          Breakup ke baad jab sab silent ho gaya tha, tab ek tum the jinke paas main sab share karti thi.
+          Dheere‑dheere tum “just a friend” se “my person” ban gaye.
+          Aaj main officially keh rahi hoon — Puneet, long distance me bhi, I want you in every version of my life.
+        </p>
+        <div class="image-row">
+          <img class="art" src="assets/letter.svg" alt="Love letter illustration" />
+        </div>
+        <div class="media-row">
+          <span class="media-emoji one">💍</span>
+          <span class="media-emoji two">✨</span>
+          <span class="media-emoji three">💗</span>
+          <span class="media-emoji four">🌙</span>
+          <div class="polaroid">
+            <img class="photo-img" src="assets/images/propose.png" alt="Propose day photo" />
+          </div>
+          <div class="polaroid">
+            <video class="video-frame" muted loop playsinline src="assets/videos/propose.mp4"></video>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="moment">Tumne mujhe sunna sikhaaya, jab main khud confused thi.</div>
+          </div>
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="moment">Two years later bhi, main tumse sab share karti hoon.</div>
+          </div>
+        </div>
+        <div class="nav">
+          <a href="#rose">Back: Rose Day</a>
+          <a href="#chocolate">Next: Chocolate Day</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chocolate Day -->
+  <section id="chocolate" class="page-section">
+    <div class="container">
+      <div class="card">
+        <span class="badge">Day 3 • Chocolate Day • February 9, 2026</span>
+        <h1 class="title">Sweet, stubborn, and completely ours</h1>
+        <p class="subtitle">
+          Hum bachhon ki tarah ladte hain, phir hasi‑mazaak me sab theek ho jata hai.
+          Tumhe pata hai, I love our messy‑sweet love. Tumhare saath life thodi chocolate jaisi lagti hai —
+          kabhi bitter, but mostly sweet.
+        </p>
+        <div class="image-row">
+          <img class="art" src="assets/food.svg" alt="Chocolate day sweets illustration" />
+          <img class="art" src="assets/heart.svg" alt="Sweet heart illustration" />
+        </div>
+        <div class="media-row">
+          <span class="media-emoji one">🍫</span>
+          <span class="media-emoji two">✨</span>
+          <span class="media-emoji three">💗</span>
+          <span class="media-emoji four">😋</span>
+          <div class="polaroid">
+            <img class="photo-img" src="assets/images/chocolate.png" alt="Chocolate day photo" />
+          </div>
+          <div class="polaroid">
+            <img class="photo-img" src="assets/images/chocolate2.png" alt="Chocolate day photo 2" />
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="moment">Ladayi ke baad wala sorry — best flavor.</div>
+          </div>
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="moment">Humara love messy, but real hai.</div>
+          </div>
+        </div>
+        <div class="nav">
+          <a href="#propose">Back: Propose Day</a>
+          <a href="#teddy">Next: Teddy Day</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teddy Day -->
+  <section id="teddy" class="page-section">
+    <div class="container">
+      <div class="card">
+        <span class="badge">Day 4 • Teddy Day • February 10, 2026</span>
+        <h1 class="title">Soft hearts, safe hugs</h1>
+        <p class="subtitle">
+          Jab mujhe neend nahi aati thi, tum video call par mujhe sulate the.
+          Woh care, woh patience, woh “main hoon na” — that’s you.
+          Puneet, tum mere teddy ho — warm, soft, aur hamesha paas.
+        </p>
+        <div class="image-row">
+          <img class="art" src="assets/heart.svg" alt="Teddy day hug illustration" />
+          <img class="art" src="assets/couple.svg" alt="Couple illustration" />
+        </div>
+        <div class="media-row">
+          <span class="media-emoji one">🧸</span>
+          <span class="media-emoji two">✨</span>
+          <span class="media-emoji three">💗</span>
+          <span class="media-emoji four">🌸</span>
+          <div class="polaroid">
+            <img class="photo-img" src="assets/images/teddy.png" alt="Teddy day photo" />
+          </div>
+          <div class="polaroid">
+            <video class="video-frame" muted loop playsinline src="assets/videos/teddy.mp4"></video>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="moment">Tumhara “sleep now” wala care.</div>
+          </div>
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="moment">Tum mera comfort ho.</div>
+          </div>
+        </div>
+        <div class="nav">
+          <a href="#chocolate">Back: Chocolate Day</a>
+          <a href="#promise">Next: Promise Day</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Promise Day -->
+  <section id="promise" class="page-section">
+    <div class="container">
+      <div class="card">
+        <span class="badge">Day 5 • Promise Day • February 11, 2026</span>
+        <h1 class="title">My promise: still you, still us</h1>
+        <p class="subtitle">
+          Haan, humare beech kaafi cheezein kharab hui, kabhi baat nahi hui.
+          Par jo important hai — hum saath hain, long distance me bhi.
+          Main promise karti hoon, tumhare best time me bhi aur worst time me bhi tumhare saath rahungi.
+        </p>
+        <div class="image-row">
+          <img class="art" src="assets/heart.svg" alt="Promise day heart illustration" />
+          <img class="art" src="assets/letter.svg" alt="Promise letter illustration" />
+        </div>
+        <div class="media-row">
+          <span class="media-emoji one">🤞</span>
+          <span class="media-emoji two">✨</span>
+          <span class="media-emoji three">💗</span>
+          <span class="media-emoji four">🫶</span>
+          <div class="polaroid">
+            <img class="photo-img" src="assets/images/promise.png" alt="Promise day photo" />
+          </div>
+          <div class="polaroid">
+            <video class="video-frame" muted loop playsinline src="assets/videos/promise.mp4"></video>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="moment">Hum argue karenge, but give up nahi karenge.</div>
+          </div>
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="moment">Tum mere forever person ho.</div>
+          </div>
+        </div>
+        <div class="nav">
+          <a href="#teddy">Back: Teddy Day</a>
+          <a href="#hug">Next: Hug Day</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hug Day -->
+  <section id="hug" class="page-section">
+    <div class="container">
+      <div class="card">
+        <span class="badge">Day 6 • Hug Day • February 12, 2026</span>
+        <h1 class="title">Closer than words</h1>
+        <p class="subtitle">
+          Kabhi kabhi humein sab theek karne ke liye ek hug hi chahiye hota hai.
+          Long distance me bhi, tumhara hug mujhe secure feel karata hai — jaise sab theek ho jayega.
+        </p>
+        <div class="image-row">
+          <img class="art" src="assets/heart.svg" alt="Hug day heart illustration" />
+          <img class="art" src="assets/couple.svg" alt="Couple illustration" />
+        </div>
+        <div class="media-row">
+          <span class="media-emoji one">🤗</span>
+          <span class="media-emoji two">✨</span>
+          <span class="media-emoji three">💗</span>
+          <span class="media-emoji four">🏠</span>
+          <div class="polaroid">
+            <img class="photo-img" src="assets/images/hug.png" alt="Hug day photo" />
+          </div>
+          <div class="polaroid">
+            <img class="photo-img" src="assets/images/hug2.png" alt="Hug day photo 2" />
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="moment">Hug = “I’m not going anywhere.”</div>
+          </div>
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="moment">Tum mere home ho.</div>
+          </div>
+        </div>
+        <div class="nav">
+          <a href="#promise">Back: Promise Day</a>
+          <a href="#kiss">Next: Kiss Day</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kiss Day -->
+  <section id="kiss" class="page-section">
+    <div class="container">
+      <div class="card">
+        <span class="badge">Day 7 • Kiss Day • February 13, 2026</span>
+        <h1 class="title">The sweetest yes</h1>
+        <p class="subtitle">
+          Puneet, kiss ek chhota sa moment hota hai, par usme pura forever chhupa hota hai.
+          Kal Valentine’s Day hai, but aaj hi kehna hai — I love you, and I’m still choosing you.
+        </p>
+        <div class="image-row">
+          <img class="art" src="assets/heart.svg" alt="Kiss day heart illustration" />
+          <img class="art" src="assets/couple.svg" alt="Couple illustration" />
+        </div>
+        <div class="media-row">
+          <span class="media-emoji one">💋</span>
+          <span class="media-emoji two">✨</span>
+          <span class="media-emoji three">💗</span>
+          <span class="media-emoji four">🌙</span>
+          <div class="polaroid">
+            <img class="photo-img" src="assets/images/kiss.png" alt="Kiss day photo" />
+          </div>
+          <div class="polaroid">
+            <img class="photo-img" src="assets/images/kiss2.png" alt="Kiss day photo 2" />
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="moment">Best friends, boyfriend‑girlfriend, aur forever foodies.</div>
+          </div>
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="moment">Tumhari wajah se main better hoon.</div>
+          </div>
+        </div>
+        <div class="nav">
+          <a href="#hug">Back: Hug Day</a>
+          <a href="#valentine">Next: Valentine’s Day</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valentine Day -->
+  <section id="valentine" class="page-section">
+    <div class="container">
+      <div class="card">
+        <span class="badge">Finale • Valentine’s Day • February 14, 2026</span>
+        <h1 class="title">Puneet, will you be my forever?</h1>
+        <p class="subtitle">
+          Aaj humari 7‑day ride ka finale hai. College ke first year se leke aaj tak, tum mere har phase ka part ho.
+          Long distance me bhi, hum ladte hain, phir ek‑dusre ko samajhte hain. Hum confuse hote hain ki complex me kya khana hai,
+          phir chole kulche order kar lete hain — every time. Tum mere life ka most real, most special part ho.
+        </p>
+        <div class="image-row">
+          <img class="art" src="assets/couple.svg" alt="Couple illustration" />
+          <img class="art" src="assets/heart.svg" alt="Heart illustration" />
+        </div>
+        <div class="yes-burst">YES, FOREVER</div>
+        <div class="confetti" aria-hidden="true">
+          <span style="left: 5%; animation-delay: 0s;"></span>
+          <span style="left: 15%; animation-delay: 0.4s;"></span>
+          <span style="left: 30%; animation-delay: 0.8s;"></span>
+          <span style="left: 45%; animation-delay: 1.2s;"></span>
+          <span style="left: 60%; animation-delay: 0.2s;"></span>
+          <span style="left: 75%; animation-delay: 0.6s;"></span>
+          <span style="left: 90%; animation-delay: 1s;"></span>
+        </div>
+        <div class="media-row">
+          <span class="media-emoji one">💞</span>
+          <span class="media-emoji two">✨</span>
+          <span class="media-emoji three">💗</span>
+          <span class="media-emoji four">🌸</span>
+          <div class="polaroid">
+            <img class="photo-img" src="assets/images/valentine.png" alt="Valentine day photo" />
+          </div>
+          <div class="polaroid">
+            <video class="video-frame" muted loop playsinline src="assets/videos/valentine.mp4"></video>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="moment">Puneet, tum mere favorite person ho — best friend + boyfriend, all in one.</div>
+          </div>
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="moment">I love you, and I will always be there for you.</div>
+          </div>
+        </div>
+        <div class="popup-stack">
+          <div class="popup-note one">Forever starts here 💞</div>
+          <div class="popup-note two">Long‑distance, strong‑distance</div>
+          <div class="popup-note three">Yes, always</div>
+        </div>
+        <div class="nav">
+          <a href="#kiss">Back: Kiss Day</a>
+          <a href="#main">Back to the Question</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <script src="script.js"></script>
 </body>

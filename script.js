@@ -51,39 +51,87 @@ hearts.forEach((heart) => {
   heart.style.animationDelay = `${Math.random() * 5}s`;
 });
 
-const audio = document.querySelector("#bgAudio");
+const SONG_SRC = "assets/your-hindi-song.mp3";
+let audio = document.querySelector("#bgAudio");
 const playPauseBtn = document.querySelector("#playPauseBtn");
 const songLabel = document.querySelector("#songLabel");
+const STORAGE_KEY = "bgMusicOn";
 
-if (audio && playPauseBtn) {
-  const updateLabel = () => {
-    if (songLabel) {
-      songLabel.textContent = audio.src.includes("your-hindi-song")
-        ? "Add a Hindi romantic song file"
-        : "Now playing your song";
-    }
-  };
-  updateLabel();
-
-  const syncButton = () => {
-    playPauseBtn.textContent = audio.paused ? "Play Song" : "Pause Song";
-  };
-
-  syncButton();
-
-  playPauseBtn.addEventListener("click", () => {
-    if (audio.paused) {
-      audio.play();
-    } else {
-      audio.pause();
-    }
-    syncButton();
-  });
-
-  audio.addEventListener("play", syncButton);
-  audio.addEventListener("pause", syncButton);
+if (!audio) {
+  audio = document.createElement("audio");
+  audio.id = "bgAudio";
+  audio.src = SONG_SRC;
+  audio.preload = "auto";
+  audio.loop = true;
+  document.body.appendChild(audio);
 }
 
+let fabBtn = document.querySelector("#musicFab");
+if (!fabBtn) {
+  fabBtn = document.createElement("button");
+  fabBtn.id = "musicFab";
+  fabBtn.className = "music-fab";
+  document.body.appendChild(fabBtn);
+}
+
+const updateLabel = () => {
+  if (songLabel) {
+    songLabel.textContent = audio.src.includes("your-hindi-song")
+      ? "Add a Hindi romantic song file"
+      : "Now playing your song";
+  }
+};
+updateLabel();
+
+const syncButton = () => {
+  if (playPauseBtn) {
+    playPauseBtn.textContent = audio.paused ? "Play Song" : "Pause Song";
+  }
+  if (fabBtn) {
+    fabBtn.textContent = audio.paused ? "Play Music" : "Pause Music";
+  }
+};
+
+const ensurePlay = () => {
+  audio.volume = 0.9;
+  const playPromise = audio.play();
+  if (playPromise && playPromise.catch) {
+    playPromise.catch(() => {
+      if (songLabel) {
+        songLabel.textContent = "Song not loaded. Check filename in assets/";
+      }
+    });
+  }
+};
+
+const togglePlay = () => {
+  if (audio.paused) {
+    ensurePlay();
+    localStorage.setItem(STORAGE_KEY, "1");
+  } else {
+    audio.pause();
+    localStorage.setItem(STORAGE_KEY, "0");
+  }
+  syncButton();
+};
+
+fabBtn.addEventListener("click", togglePlay);
+if (playPauseBtn) {
+  playPauseBtn.addEventListener("click", togglePlay);
+}
+
+audio.addEventListener("play", syncButton);
+audio.addEventListener("pause", syncButton);
+audio.addEventListener("error", () => {
+  if (songLabel) {
+    songLabel.textContent = "Song file not found. Check assets/ filename.";
+  }
+});
+
+if (localStorage.getItem(STORAGE_KEY) === "1") {
+  ensurePlay();
+}
+syncButton();
 document.addEventListener("DOMContentLoaded", () => {
   document.body.classList.add("is-loaded");
   // Lightbox for photos
@@ -207,14 +255,33 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  const links = document.querySelectorAll("a[href]");
+  const sections = Array.from(document.querySelectorAll(".page-section"));
+  const showSection = (id) => {
+    sections.forEach((sec) => sec.classList.remove("active"));
+    const target = document.querySelector(id);
+    if (target) {
+      target.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleHash = () => {
+    const hash = window.location.hash || "#main";
+    showSection(hash);
+  };
+
+  window.addEventListener("hashchange", handleHash);
+  handleHash();
+
+  const links = document.querySelectorAll("a[href^=\"#\"]");
   links.forEach((link) => {
-    const url = link.getAttribute("href");
-    if (!url || url.startsWith("#")) return;
     link.addEventListener("click", (e) => {
-      const isYesToRose = url.includes("rose.html");
-      if (!isYesToRose) return;
+      const target = link.getAttribute("href");
+      if (!target) return;
+      const isJourneyStart = link.getAttribute("data-journey") === "start";
+      if (!isJourneyStart) return;
       e.preventDefault();
+
       // Bunny overlay only before Rose Day
       const overlay = document.createElement("div");
       overlay.className = "transition-overlay active";
@@ -251,13 +318,10 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       setTimeout(() => {
-        document.body.classList.add("is-leaving");
-      }, 8000);
-
-      setTimeout(() => {
         clearInterval(lineTimer);
-        window.location.href = url;
-      }, 9000);
+        overlay.remove();
+        window.location.hash = target;
+      }, 8500);
     });
   });
 });

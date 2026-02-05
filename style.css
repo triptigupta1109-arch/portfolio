@@ -36,6 +36,15 @@ body.is-leaving {
   opacity: 0;
 }
 
+.page-section {
+  display: none;
+}
+
+.page-section.active {
+  display: block;
+  animation: sectionIn 0.6s ease;
+}
+
 body::before {
   content: "";
   position: fixed;
@@ -700,6 +709,21 @@ a {
   font-size: 14px;
 }
 
+.music-fab {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 25;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+
 .pill {
   padding: 8px 14px;
   border-radius: 999px;
@@ -882,6 +906,11 @@ a {
 @keyframes chipFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
+}
+
+@keyframes sectionIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes kenBurns {
