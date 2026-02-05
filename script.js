@@ -190,6 +190,21 @@ document.addEventListener("DOMContentLoaded", () => {
         vid.pause();
       }
     });
+
+    const parent = vid.parentElement;
+    if (parent && parent.classList.contains("polaroid") && !parent.querySelector(".fs-btn")) {
+      const btn = document.createElement("button");
+      btn.className = "fs-btn";
+      btn.type = "button";
+      btn.textContent = "Fullscreen";
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (vid.requestFullscreen) {
+          vid.requestFullscreen();
+        }
+      });
+      parent.appendChild(btn);
+    }
   });
 
   const links = document.querySelectorAll("a[href]");
