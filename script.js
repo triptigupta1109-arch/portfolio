@@ -168,6 +168,16 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.body.appendChild(ldLayer);
 
+  // Force all videos to stay muted (no audio allowed)
+  document.querySelectorAll("video").forEach((vid) => {
+    vid.muted = true;
+    vid.volume = 0;
+    vid.addEventListener("volumechange", () => {
+      vid.muted = true;
+      vid.volume = 0;
+    });
+  });
+
   const links = document.querySelectorAll("a[href]");
   links.forEach((link) => {
     const url = link.getAttribute("href");
